@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card p-4 shadow-sm border-warning">
+            <h3 class="fw-bold mb-3">Book Service: <%= service.title %></h3>
+            <p><strong>Provider:</strong> <%= service.provider.name %></p>
+            <p><strong>Duration:</strong> <%= service.duration %> minutes</p>
+            <p><strong>Price:</strong> $<%= service.price %></p>
+            <hr>
+            <form action="/customer/book/<%= service._id %>" method="POST">
+                <div class="mb-4">
+                    <label class="fw-bold">Select Date and Time</label>
+                    <input type="datetime-local" class="form-control" name="date" required>
+                </div>
+                <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

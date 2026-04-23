@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4 shadow-sm">
+            <h3 class="mb-4 text-center">Register</h3>
+            
+            <% if (locals.error) { %>
+                <div class="alert alert-danger" role="alert">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/register" method="POST">
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input type="text" name="name" class="form-control" value="<%= locals.name || '' %>" required>
+                </div>
+                <div class="mb-3">
+                    <label>Username</label>
+                    <input type="text" name="username" class="form-control" value="<%= locals.username || '' %>" required>
+                </div>
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <div class="mb-4">
+                    <label>I am a...</label>
+                    <select name="role" class="form-select">
+                        <option value="customer" <%= (locals.role === 'customer') ? 'selected' : '' %>>Customer</option>
+                        <option value="provider" <%= (locals.role === 'provider') ? 'selected' : '' %>>Service Provider</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-warning w-100 fw-bold">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>
